@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firm moderators</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1f6;--card:#fff;--ink:#182033;--line:#c5ccda;--accent:#3448c5}
+@media (prefers-color-scheme:dark){:root{--bg:#161a24;--card:#202635;--ink:#e8ebf4;--line:#3b445a;--accent:#8796ff}}
+body{margin:0 auto;max-width:36rem;padding:1.5rem 1rem;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+input,select,button{font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0}
+button{cursor:pointer}
+.main{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.row{display:flex;gap:.5rem;margin:.5rem 0}
+.row>input,.row>select{flex:1}
+ul{list-style:none;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#status{min-height:1.5em;font-weight:bold}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Firm moderators</h1>
+
+<form id="find" class="row"><input id="firm" placeholder="Firm name, then press Enter" aria-label="Firm name" required><button class="main">Open</button></form>
+<p id="status" role="status"></p>
+
+<section id="editor" hidden>
+  <h2 id="title"></h2>
+  <ul id="names"></ul>
+  <form id="add" class="row"><input id="name" placeholder="Username to add" aria-label="Username to add"><button>Add</button></form>
+  <form id="saveForm">
+    <div class="row"><input id="user" placeholder="GitHub username" aria-label="GitHub username" required></div>
+    <div class="row"><input id="token" type="password" placeholder="GitHub token" aria-label="GitHub token" required></div>
+    <div class="row"><button class="main">Save changes</button><button type="button" id="deleteFirm">Delete firm</button></div>
+  </form>
+</section>
+
+<script>
+const REPO = ""; // only needed if the page's address doesn't include the repo name
+const FILE = "data/firms.json";
+const $ = id => document.getElementById(id);
+const onPages = location.hostname.endsWith(".github.io");
+const siteOwner = onPages ? location.hostname.split(".")[0] : "";
+const repo = REPO || (onPages ? location.pathname.split("/")[1] || location.hostname : "");
+
+let firm = "", names = [], original = "[]", dirty = false, busy = false;
+const say = text => $("status").textContent = text;
+
+async function api(owner, options = {}) {
+  if (!owner || !repo) throw new Error("Open this page from its github.io address.");
+  const headers = { Accept: "application/vnd.github+json" };
+  const token = $("token").value.trim();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${FILE}`, { ...options, headers, cache: "no-store" });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    const error = new Error(`GitHub error ${res.status}: ${body.message || "request failed"}`);
+    error.status = res.status;
+    throw error;
+  }
+  return res.json();
+}
+
+async function load(owner) {
+  try {
+    const file = await api(owner);
+    const bytes = Uint8Array.from(atob(file.content.replace(/\n/g, "")), c => c.charCodeAt(0));
+    return { data: JSON.parse(new TextDecoder().decode(bytes)), sha: file.sha };
+  } catch (e) {
+    if (e.status === 404) return { data: {} };
+    throw e;
+  }
+}
+
+const findKey = (data, name) => Object.keys(data).find(k => k.toLowerCase() === name.toLowerCase());
+
+function render() {
+  $("title").textContent = firm;
+  $("names").replaceChildren(...names.map((name, i) => {
+    const li = document.createElement("li");
+    const text = document.createElement("span");
+    const remove = document.createElement("button");
+    text.textContent = name;
+    remove.textContent = "Delete";
+    remove.onclick = () => { if (busy) return; names.splice(i, 1); changed(); };
+    li.append(text, remove);
+    return li;
+  }));
+}
+
+function changed() {
+  dirty = true;
+  say("You have unsaved changes.");
+  render();
+}
+
+$("find").onsubmit = async event => {
+  event.preventDefault();
+  const query = $("firm").value.trim();
+  if (!query || busy || (dirty && !confirm("Discard your unsaved changes?"))) return;
+  busy = true;
+  $("editor").hidden = true;
+  say("Loading...");
+  try {
+    const { data } = await load(siteOwner || $("user").value.trim());
+    const key = findKey(data, query);
+    if (!key && !confirm(`"${query}" doesn't exist. Create it?`)) {
+      say("No firm created.");
+      busy = false;
+      return;
+    }
+    firm = key || query;
+    names = key ? [...data[key]] : [];
+    original = JSON.stringify(names);
+    dirty = !key;
+    render();
+    $("editor").hidden = false;
+    say(key ? "" : "New firm. Add names, then click Save changes.");
+  } catch (e) {
+    say(e.message);
+  }
+  busy = false;
+};
+
+$("add").onsubmit = event => {
+  event.preventDefault();
+  const name = $("name").value.trim();
+  if (!name || busy) return;
+  if (names.includes(name)) return say("That username is already in the list.");
+  names.push(name);
+  $("name").value = "";
+  changed();
+};
+
+async function commit(removing) {
+  if (busy) return;
+  busy = true;
+  say(removing ? "Deleting..." : "Saving...");
+  try {
+    const owner = $("user").value.trim();
+    // Reload first, so saving one firm never overwrites the others
+    const { data, sha } = await load(owner);
+    const key = findKey(data, firm) || firm;
+    if (JSON.stringify(data[key] || []) !== original) throw new Error("This firm changed on GitHub. Open it again, then redo your edits.");
+    if (removing && !Object.hasOwn(data, key)) throw new Error("This firm isn't saved on GitHub yet.");
+    if (removing) delete data[key];
+    else data[key] = names;
+    const bytes = new TextEncoder().encode(JSON.stringify(data, null, 2) + "\n");
+    const content = btoa(Array.from(bytes, b => String.fromCharCode(b)).join(""));
+    await api(owner, { method: "PUT", body: JSON.stringify({ message: removing ? `Delete ${key}` : `Update ${key} moderators`, content, sha }) });
+    original = JSON.stringify(names);
+    dirty = false;
+    if (removing) $("editor").hidden = true;
+    say(removing ? `Deleted ${key}.` : "Saved.");
+  } catch (e) {
+    say(e.message);
+  }
+  busy = false;
+}
+
+$("saveForm").onsubmit = event => { event.preventDefault(); commit(false); };
+$("deleteFirm").onclick = () => {
+  if ($("saveForm").reportValidity() && confirm(`Delete ${firm} and its moderator list?`)) commit(true);
+};
+
+onbeforeunload = event => { if (dirty) event.preventDefault(); };
+</script>
+</body>
+</html>
