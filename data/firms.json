@@ -33,5 +33,10 @@
     "DoveCourtFirmID": "thehighercourtofinnistra",
     "moderators": [],
     "moderatorsWithPerms": []
+  },
+  "FIRST DUE ENGINE": {
+    "DoveCourtFirmID": "firstdueengine",
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
