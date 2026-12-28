@@ -54,7 +54,11 @@
   },
   "STAK KNOWS LAW": {
     "DoveCourtFirmID": "stakknowslaw",
-    "moderators": [],
+    "moderators": [
+      "Imlouie",
+      "Im J a x",
+      "SimplyEin"
+    ],
     "moderatorsWithPerms": [
       "Śtak",
       "Vigial_anti"
