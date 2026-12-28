@@ -58,5 +58,10 @@
     "DoveCourtFirmID": "kiwilawfirm",
     "moderators": [],
     "moderatorsWithPerms": []
+  },
+  "PIKMIN LAW AND ORDER": {
+    "DoveCourtFirmID": "pikminlawandorder",
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
