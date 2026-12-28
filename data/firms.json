@@ -48,5 +48,10 @@
     "DoveCourtFirmID": "lawontheline",
     "moderators": [],
     "moderatorsWithPerms": []
+  },
+  "SCOTTISH AT LAW": {
+    "DoveCourtFirmID": "scottishatlaw",
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
