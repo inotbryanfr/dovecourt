@@ -18,5 +18,10 @@
     "DoveCourtFirmID": "stakknowslaw",
     "moderators": [],
     "moderatorsWithPerms": []
+  },
+  "A FRAUDULENT FIRM": {
+    "DoveCourtFirmID": "afraudulentfirm",
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
