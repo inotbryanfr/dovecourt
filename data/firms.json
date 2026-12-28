@@ -23,5 +23,10 @@
     "DoveCourtFirmID": "afraudulentfirm",
     "moderators": [],
     "moderatorsWithPerms": []
+  },
+  "HISPANIC LAW": {
+    "DoveCourtFirmID": "hispanicslaw",
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
