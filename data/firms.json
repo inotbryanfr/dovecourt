@@ -1,12 +1,7 @@
 {
   "THE WRIGHT NATION": {
     "DoveCourtFirmID": "thewrightnation",
-    "moderators": [
-      "Im J a x",
-      "~Solar_"
-    ],
-    "moderatorsWithPerms": [
-      "TimSweeney"
-    ]
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
