@@ -53,5 +53,10 @@
     "DoveCourtFirmID": "scottishatlaw",
     "moderators": [],
     "moderatorsWithPerms": []
+  },
+  "KIWI LAWFIRM": {
+    "DoveCourtFirmID": "kiwilawfirm",
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
