@@ -3,5 +3,10 @@
     "DoveCourtFirmID": "thewrightnation",
     "moderators": [],
     "moderatorsWithPerms": []
+  },
+  "LARP COURT": {
+    "DoveCourtFirmID": "larpcourt",
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
