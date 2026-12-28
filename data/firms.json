@@ -82,8 +82,12 @@
   },
   "FIRST DUE ENGINE": {
     "DoveCourtFirmID": "firstdueengine",
-    "moderators": [],
-    "moderatorsWithPerms": []
+    "moderators": [
+      "_-Asami-_"
+    ],
+    "moderatorsWithPerms": [
+      "Fe4rless_V3"
+    ]
   },
   "LOW IQ OF LAW": {
     "DoveCourtFirmID": "lowiqoflaw",
