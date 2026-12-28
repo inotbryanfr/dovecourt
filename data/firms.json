@@ -55,7 +55,10 @@
   "STAK KNOWS LAW": {
     "DoveCourtFirmID": "stakknowslaw",
     "moderators": [],
-    "moderatorsWithPerms": []
+    "moderatorsWithPerms": [
+      "Śtak",
+      "Vigial_anti"
+    ]
   },
   "A FRAUDULENT FIRM": {
     "DoveCourtFirmID": "afraudulentfirm",
