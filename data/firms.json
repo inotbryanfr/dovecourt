@@ -63,5 +63,10 @@
     "DoveCourtFirmID": "pikminlawandorder",
     "moderators": [],
     "moderatorsWithPerms": []
+  },
+  "TROJAN TRIALS": {
+    "DoveCourtFirmID": "trojantrials",
+    "moderators": [],
+    "moderatorsWithPerms": []
   }
 }
