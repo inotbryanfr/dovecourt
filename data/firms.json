@@ -65,7 +65,11 @@
   "HISPANIC LAW": {
     "DoveCourtFirmID": "hispanicslaw",
     "moderators": [],
-    "moderatorsWithPerms": []
+    "moderatorsWithPerms": [
+      "The.Official.ClyerVRYT 90b9",
+      "DanDoesNotCare",
+      "Nami15"
+    ]
   },
   "THE HIGHER COURT OF INNISTRAD": {
     "DoveCourtFirmID": "thehighercourtofinnistra",
