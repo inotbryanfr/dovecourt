@@ -80,8 +80,14 @@
   },
   "THE VOCALOIDS AT LAW": {
     "DoveCourtFirmID": "thevocaloidsatlaw",
-    "moderators": [],
-    "moderatorsWithPerms": []
+    "moderators": [
+      "Imlouie"
+    ],
+    "moderatorsWithPerms": [
+      "Im J a x",
+      "~Solar_",
+      "Azure-Kun"
+    ]
   },
   "STAK KNOWS LAW": {
     "DoveCourtFirmID": "stakknowslaw",
