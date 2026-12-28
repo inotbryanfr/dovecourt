@@ -64,7 +64,11 @@
   },
   "HISPANIC LAW": {
     "DoveCourtFirmID": "hispanicslaw",
-    "moderators": [],
+    "moderators": [
+      "_-Asami-_",
+      "SimplyEin",
+      "Imlouie"
+    ],
     "moderatorsWithPerms": [
       "The.Official.ClyerVRYT 90b9",
       "DanDoesNotCare",
