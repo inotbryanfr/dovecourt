@@ -108,18 +108,17 @@
   },
   "STAK KNOWS LAW": {
     "DoveCourtFirmID": "stakknowslaw",
-    "moderators": [
+    "moderators": [],
+    "moderatorsWithPerms": [
+      "Śtak",
+      "Vigial_anti",
       "Imlouie",
       "Im J a x",
       "SimplyEin",
       "Lord_Usyn",
       "HerobrineAddict",
-      "Insane_Brother",
-      "jozzy834"
-    ],
-    "moderatorsWithPerms": [
-      "Śtak",
-      "Vigial_anti"
+      "jozzy834",
+      "Insane_Brother"
     ]
   },
   "A FRAUDULENT FIRM": {
