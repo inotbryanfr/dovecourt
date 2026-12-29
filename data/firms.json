@@ -218,6 +218,8 @@
   "LUNA’S TIME TRIALS": {
     "DoveCourtFirmID": "lunastimetrials",
     "moderators": [],
-    "moderatorsWithPerms": []
+    "moderatorsWithPerms": [
+      "LUNAM1DN1GHT"
+    ]
   }
 }
