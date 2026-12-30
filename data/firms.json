@@ -213,7 +213,12 @@
   "JEW-DICIAL SERVICES": {
     "DoveCourtFirmID": "jewsatlaw",
     "moderators": [],
-    "moderatorsWithPerms": []
+    "moderatorsWithPerms": [
+      "inotbryanfr",
+      "LumineGhost",
+      "Sir Otto",
+      "foxlaser"
+    ]
   },
   "LUNA’S TIME TRIALS": {
     "DoveCourtFirmID": "lunastimetrials",
