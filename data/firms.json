@@ -193,7 +193,9 @@
   "SCOTTISH AT LAW": {
     "DoveCourtFirmID": "scottishatlaw",
     "moderators": [],
-    "moderatorsWithPerms": []
+    "moderatorsWithPerms": [
+      "Imlouie"
+    ]
   },
   "KIWI LAWFIRM": {
     "DoveCourtFirmID": "kiwilawfirm",
