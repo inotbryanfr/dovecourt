@@ -205,7 +205,10 @@
   "PIKMIN LAW AND ORDER": {
     "DoveCourtFirmID": "pikminlawandorder",
     "moderators": [],
-    "moderatorsWithPerms": []
+    "moderatorsWithPerms": [
+      "Lord_Usyn",
+      "DanDoesNotCare"
+    ]
   },
   "TROJAN TRIALS": {
     "DoveCourtFirmID": "trojantrials",
