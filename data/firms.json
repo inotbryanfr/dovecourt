@@ -126,7 +126,9 @@
   "A FRAUDULENT FIRM": {
     "DoveCourtFirmID": "afraudulentfirm",
     "moderators": [],
-    "moderatorsWithPerms": []
+    "moderatorsWithPerms": [
+      "carrotdawiz"
+    ]
   },
   "HISPANIC LAW": {
     "DoveCourtFirmID": "hispanicslaw",
